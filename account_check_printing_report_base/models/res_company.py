@@ -21,3 +21,9 @@ class ResCompany(models.Model):
     account_check_printing_layout = fields.Selection(
         selection_add=REPORTS_DEFINED, ondelete=REPORTS_DEFINED_ONDELETE
     )
+    # Customisation Start
+    check_layout_id = fields.Many2one(
+        comodel_name="account.payment.check.report",
+        string="Check format",
+    )
+    # Customisation End
