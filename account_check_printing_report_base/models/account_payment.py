@@ -12,6 +12,22 @@ class AccountPayment(models.Model):
 
     def do_print_checks(self):
         for rec in self:
+
+            # Customisation Start
+            if rec.journal_id.check_layout_id and rec.journal_id.check_layout_id.report:
+                report_action = self.env["ir.actions.report"]._get_report_from_name(
+                    rec.journal_id.check_layout_id.report
+                )
+                self.write({"is_sent": True})
+                return report_action.report_action(self)
+            elif rec.company_id.check_layout_id and rec.company_id.check_layout_id.report:
+                report_action = self.env["ir.actions.report"]._get_report_from_name(
+                    rec.company_id.check_layout_id.report
+                )
+                self.write({"is_sent": True})
+                return report_action.report_action(self)
+            # Customisation End
+            
             if rec.journal_id.bank_check_printing_layout:
                 report_action = self.env.ref(
                     rec.journal_id.bank_check_printing_layout, False
