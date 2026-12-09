@@ -15,14 +15,36 @@
     "Odoo Community Association (OCA)",
     "category": "Generic Modules/Accounting",
     "website": "https://github.com/OCA/account-payment",
-    "depends": ["account_check_printing"],
+    "depends": [
+        "account_check_printing",
+        # Customisation Start
+        "account_pdc",
+        "report_wkhtmltopdf_param",
+        "hr_payroll",
+        # Customisation End
+    ],
     "external_dependencies": {"python": ["num2words"]},
     "data": [
         "security/ir.model.access.csv",
         "data/report_paperformat.xml",
+
+        # Customisation Start
+        "data/account_payment_check_report_data.xml",
+        # Customisation End
+
         "views/account_journal_view.xml",
         "views/report_check_base.xml",
+
+        # Customisation Start
+        "views/res_company_view.xml",
+        "views/account_payment_check_report_view.xml",
+        # Customisation End
+
         "report/account_check_writing_report.xml",
+        
+        # Customisation Start
+        "report/payslip_report_view.xml",
+        # Customisation End
     ],
     "installable": True,
 }
