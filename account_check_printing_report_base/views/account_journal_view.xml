@@ -8,8 +8,20 @@
             ref="account_check_printing.view_account_journal_form_inherited"
         />
         <field name="arch" type="xml">
+
+            <!-- Customisation Start -->
+            <xpath expr="//field[@name='bank_check_printing_layout']/.." position="attributes">
+                <attribute name="invisible">',check_printing,' not in (selected_payment_method_codes or '').lower() and ',pdc,' not in (selected_payment_method_codes or '').lower() or type != 'bank'</attribute>
+            </xpath>
+            <!-- Customisation End -->
+
             <field name="bank_check_printing_layout" position="before">
                 <field name="check_print_auto" />
+
+                <!-- Customisation Start -->
+                <field name="check_layout_id" />
+                <!-- Customisation End -->
+                
             </field>
         </field>
     </record>
