@@ -14,6 +14,12 @@
             name="paperformat_id"
             ref="account_check_printing_report_base.paperformat_check"
         />
+
+        <!-- Customisation Start -->
+        <field name="binding_model_id" ref="account.model_account_payment" />
+        <field name="binding_type">report</field>
+        <!-- Customisation End -->
+        
     </record>
     <record id="action_report_check_base_a4" model="ir.actions.report">
         <field name="name">Payment Check Base A4</field>
