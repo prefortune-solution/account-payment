@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Customisation Start -->
+
+<odoo>
+
+    <!--
+        Payslip Report Customization for AED / USD Currency Display (Odoo 19).
+    -->
+    <template id="report_payslip_inherit" inherit_id="hr_payroll.report_payslip">
+
+        <!-- 1. Replace the contract wage in header -->
+        <xpath expr="//div[@id='wage']/span[hasclass('fw-bold')]" position="replace">
+            <t t-if="o.company_id.currency_id.name == 'AED'">
+                <span class="fw-bold" style="white-space: nowrap">
+                    <img t-att-src="'/account_check_printing_report_base/static/src/img/dhiram_grey.png'"
+                         style="width:14px; height:14px;margin-top:-4px"/>
+                    <span t-out="'{:,.2f}'.format(o.version_id._get_contract_wage())"/>
+                </span>
+            </t>
+            <t t-elif="o.company_id.currency_id.name == 'USD'">
+                <span class="fw-bold" style="white-space: nowrap">
+                    $ <span t-out="'{:,.2f}'.format(o.version_id._get_contract_wage())"/>
+                </span>
+            </t>
+            <t t-else="">
+                <span t-out="o.version_id._get_contract_wage()"
+                      t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"
+                      class="fw-bold" style="white-space: nowrap"/>
+            </t>
+        </xpath>
+
+        <!-- 2. Replace the worked days line amount -->
+        <xpath expr="//td[@id='worked_days_amount']/span" position="replace">
+            <t t-if="o.company_id.currency_id.name == 'AED'">
+                <span>
+                    <img t-att-src="'/account_check_printing_report_base/static/src/img/dhiram_grey.png'"
+                         style="width:14px; height:14px;margin-top:-4px"/>
+                    <span t-out="'{:,.2f}'.format(worked_days.amount)"/>
+                </span>
+            </t>
+            <t t-elif="o.company_id.currency_id.name == 'USD'">
+                <span>
+                    $ <span t-out="'{:,.2f}'.format(worked_days.amount)"/>
+                </span>
+            </t>
+            <t t-else="">
+                <span t-out="worked_days.amount" digits="[42, 2]"
+                      t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+            </t>
+        </xpath>
+
+        <!-- 3. Replace the worked days total amount -->
+        <xpath expr="//td[@id='worked_days_total_amount']/span" position="replace">
+            <t t-set="total_wd_amount" t-value="sum(worked_days_lines.mapped('amount'))"/>
+            <t t-if="o.company_id.currency_id.name == 'AED'">
+                <span>
+                    <img t-att-src="'/account_check_printing_report_base/static/src/img/dhiram_grey.png'"
+                         style="width:14px; height:14px;margin-top:-4px"/>
+                    <span t-out="'{:,.2f}'.format(total_wd_amount)"/>
+                </span>
+            </t>
+            <t t-elif="o.company_id.currency_id.name == 'USD'">
+                <span>
+                    $ <span t-out="'{:,.2f}'.format(total_wd_amount)"/>
+                </span>
+            </t>
+            <t t-else="">
+                <span t-out="total_wd_amount" digits="[42, 2]"
+                      t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+            </t>
+        </xpath>
+
+        <!-- 4. Replace the line amount column -->
+        <xpath expr="//td[@id='payslip_line_amount']/span" position="replace">
+            <t t-if="line.quantity &gt; 1 or line.rate &lt; 100">
+                <t t-if="o.company_id.currency_id.name == 'AED'">
+                    <span>
+                        <img t-att-src="'/account_check_printing_report_base/static/src/img/dhiram_grey.png'"
+                             style="width:14px; height:14px;margin-top:-4px"/>
+                        <span t-out="'{:,.2f}'.format(line.amount)"/>
+                    </span>
+                </t>
+                <t t-elif="o.company_id.currency_id.name == 'USD'">
+                    <span>
+                       $ <span t-out="'{:,.2f}'.format(line.amount)"/>
+                    </span>
+                </t>
+                <t t-else="">
+                    <span t-out="line.amount"
+                          t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+                </t>
+            </t>
+        </xpath>
+
+        <!-- 5. Replace the line total column -->
+        <xpath expr="//td[@id='payslip_line_total']/span" position="replace">
+            <t t-if="o.company_id.currency_id.name == 'AED'">
+                <span>
+                   <img t-att-src="'/account_check_printing_report_base/static/src/img/dhiram_grey.png'"
+                         style="width:14px; height:14px;margin-top:-4px"/>
+                   <span t-out="'{:,.2f}'.format(line.total)"/>
+                </span>
+            </t>
+            <t t-elif="o.company_id.currency_id.name == 'USD'">
+                <span>
+                   $ <span t-out="'{:,.2f}'.format(line.total)"/>
+                </span>
+            </t>
+            <t t-else="">
+                <span t-out="line.total"
+                      t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+            </t>
+        </xpath>
+
+        <!-- 6. Replace allocation amount in to_pay -->
+        <xpath expr="//div[@id='to_pay']//span[@t-esc='alloc[1]']" position="replace">
+            <t t-if="o.company_id.currency_id.name == 'AED'">
+                <span class="fw-bold" style="white-space: nowrap">
+                    <img t-att-src="'/account_check_printing_report_base/static/src/img/dhiram_grey.png'"
+                         style="width:14px; height:14px;margin-top:-4px"/>
+                    <span t-out="'{:,.2f}'.format(alloc[1])"/>
+                </span>
+            </t>
+            <t t-elif="o.company_id.currency_id.name == 'USD'">
+                <span class="fw-bold" style="white-space: nowrap">
+                    $ <span t-out="'{:,.2f}'.format(alloc[1])"/>
+                </span>
+            </t>
+            <t t-else="">
+                <span t-esc="alloc[1]" class="fw-bold"
+                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+            </t>
+        </xpath>
+
+        <!-- 7. Replace Amount to be paid at bottom when no allocations -->
+        <xpath expr="//div[@id='to_pay']//span[@t-esc='o.net_wage']" position="replace">
+            <t t-if="o.company_id.currency_id.name == 'AED'">
+                <span class="fw-bold" style="white-space: nowrap">
+                    <img t-att-src="'/account_check_printing_report_base/static/src/img/dhiram_grey.png'"
+                         style="width:14px; height:14px;margin-top:-4px"/>
+                    <span t-out="'{:,.2f}'.format(o.net_wage)"/>
+                </span>
+            </t>
+            <t t-elif="o.company_id.currency_id.name == 'USD'">
+                <span class="fw-bold" style="white-space: nowrap">
+                    $ <span t-out="'{:,.2f}'.format(o.net_wage)"/>
+                </span>
+            </t>
+            <t t-else="">
+                <span t-esc="o.net_wage"
+                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                      class="fw-bold" style="white-space: nowrap"/>
+            </t>
+        </xpath>
+
+    </template>
+
+</odoo>
+
+<!-- Customisation End -->
